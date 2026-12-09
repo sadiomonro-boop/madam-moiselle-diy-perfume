@@ -1,0 +1,1 @@
+{"author":"Sadio Crypto","description":"DIY Madam Moiselle perfume recipe (inspired by its public notes) — make.fun entry","engines":{"node":">=22.18"},"license":"MIT","name":"madam-moiselle-diy-perfume","private":true,"scripts":{"start":"node main.ts","verify":"node main.ts && wc -c /output/entry.txt"},"type":"module","version":"1.0.0"}
