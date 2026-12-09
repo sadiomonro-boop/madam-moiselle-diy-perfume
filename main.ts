@@ -5,7 +5,14 @@
 // (all <=280 chars, all carrying the 14 public notes) against the
 // judge's five criteria, in order: recipe-ness, fidelity to the
 // notes, followability, safety, vividness. Winner: candidate O,
-// 279 chars, 3/3 pairwise wins.
+// 279 chars, 3/3 pairwise wins, then revised once after review
+// (see the note above CHOSEN): "3 drops" on its own could be read
+// as three drops for the whole top group, so the revision spells
+// out that each top note gets three drops; "alcohol" became
+// "ethanol" because a reader following the recipe at home should
+// know exactly which carrier to buy. The five characters those
+// two fixes cost were paid for by dropping the leading "DIY " and
+// trimming "4wks" to "4wk", so the length stayed at 279.
 //
 // No model call, no network, no randomness: the same text is written
 // on every run.
@@ -15,9 +22,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 // DIY recipe: all 14 public notes, proportions, maceration, safety.
 // Only the blind-test winner below is ever written out.
 const CANDIDATES: string[] = [
-  // O — winner (3/3): counts folded into the note groups, three safety
-  // warnings, 279 chars.
-  "DIY Madam Moiselle: top(3 drops) orange, mandarin, bergamot, orange blossom; heart(2) Turkish rose, jasmine, ylang ylang, mimosa; base(1) patchouli, white musk, vanilla, vetiver, tonka, opoponax, in 10ml alcohol. Macerate 4wks, shake daily. Patch-test 24h; flammable, avoid eyes.",
+  // O — winner (3/3), revised after red-team review: the word "each"
+  // pins the drop count to every single note instead of the whole
+  // group, and "ethanol" names the carrier precisely; 279 chars.
+  "Madam Moiselle: top(3 drops each) orange, mandarin, bergamot, orange blossom; heart(2) Turkish rose, jasmine, ylang ylang, mimosa; base(1) patchouli, white musk, vanilla, vetiver, tonka, opoponax, in 10ml ethanol. Macerate 4wk, shake daily. Patch-test 24h; flammable, avoid eyes.",
   // P — clearest proportions sentence, but only two safety warnings, 278 chars.
   "DIY Madam Moiselle: top orange, mandarin, bergamot, orange blossom; heart Turkish rose, jasmine, ylang ylang, mimosa; base patchouli, white musk, vanilla, vetiver, tonka, opoponax. 3 top, 2 heart, 1 base drops/10ml alcohol. Macerate 4wks, shake daily. Patch-test 24h; flammable.",
   // T — three safety warnings, but the bare (3)/(2)/(1) counts read
@@ -27,7 +35,9 @@ const CANDIDATES: string[] = [
   "DIY Madam Moiselle: top(3 drops) orange, mandarin, bergamot, orange blossom; heart(2) Turkish rose, jasmine, ylang ylang, mimosa; base(1) patchouli, white musk, vanilla, vetiver, tonka, opoponax, in 10ml alcohol. Macerate 4wks, shake daily. Patch-test 24h; flammable.",
 ];
 
-// Blind-test winner (see header): candidate O.
+// Blind-test winner (see header): candidate O, as revised after
+// review — "3 drops each" so no reader under-doses the top notes,
+// "ethanol" so the carrier is unambiguous. Still 279 chars.
 const CHOSEN: string = CANDIDATES[0];
 
 // The 14 public notes the judge checks fidelity against.
